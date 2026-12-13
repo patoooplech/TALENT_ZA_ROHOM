@@ -1,7 +1,15 @@
 import { useNavigation } from '@react-navigation/native';
 import { Pressable, Text } from 'react-native';
+import { styles } from '../utils/colors';
 
-export default function Button({ children, onPress, screen, style, textStyle }) {
+export default function Button({
+  children,
+  onPress,
+  screen,
+  style,
+  textStyle,
+  disabled = false,
+}) {
   const navigation = useNavigation();
   const handlePress =
     onPress ?? (screen ? () => navigation.navigate(screen) : undefined);
@@ -9,20 +17,17 @@ export default function Button({ children, onPress, screen, style, textStyle }) 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={handlePress}
-      style={[
-        {
-          alignItems: 'center',
-          backgroundColor: '#0875C1',
-          borderRadius: 24,
-          justifyContent: 'center',
-          minHeight: 44,
-          paddingHorizontal: 20,
-        },
+      style={({ pressed }) => [
+        styles.authSubmitButton,
+        pressed && !disabled && styles.authSubmitButtonPressed,
+        disabled && styles.authSubmitButtonDisabled,
         style,
       ]}
     >
-      <Text style={[{ color: '#FFFFFF', fontWeight: '700' }, textStyle]}>
+      <Text style={[styles.authSubmitLabel, textStyle]}>
         {children}
       </Text>
     </Pressable>
