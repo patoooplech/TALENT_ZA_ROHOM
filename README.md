@@ -11,6 +11,62 @@ Aplikácia TALENT ZA ROHOM pomáha talentovaným ľuďom nájsť ďalších ľud
 - **Príspevky** – používatelia môžu zverejňovať obsah samostatne alebo v mene skupiny so súhlasom jej administrátora.
 - **Členstvo a hľadanie skupiny** – na profile možno uviesť, do ktorej skupiny používateľ patrí, alebo že hľadá skupinu.
 
+## Backend
+
+Aplikácia používa Firebase Authentication na registráciu a prihlasovanie a Firebase Realtime Database na používateľské profily.
+
+### Konfigurácia
+
+Hodnoty Firebase nastav v súbore `TALENT_ZA_ROHOM/.env` podľa šablóny `TALENT_ZA_ROHOM/.env.example`:
+
+```env
+EXPO_PUBLIC_FIREBASE_API_KEY=...
+EXPO_PUBLIC_FIREBASE_DB_URL=https://<projekt>-default-rtdb.<region>.firebasedatabase.app
+```
+
+Súbor `.env` je v `.gitignore`; neposielaj ho do GitHubu. Premenné s prefixom `EXPO_PUBLIC_` sú súčasťou klientskej aplikácie, preto do nich neukladaj tajné serverové kľúče.
+
+### Štruktúra Realtime Database
+
+Profil každého používateľa je uložený pod jeho UID z Firebase Authentication:
+
+```text
+users/
+  <uid>/
+    meno: "..."
+    email: "..."
+    adresa: "..."
+    zaujem: "..."
+    vytvorene: "..."
+```
+
+Klient číta a zapisuje profil na `/users/{uid}.json?auth={idToken}`. Heslo sa ukladá iba vo Firebase Authentication, nikdy do databázy. Ďalšie súkromné položky možno ukladať analogicky pod `/ulohy/{uid}`.
+
+### Realtime Database Rules
+
+Nastav v Firebase Console → Realtime Database → Rules. Tieto pravidlá povoľujú prihlásenému používateľovi čítať a meniť iba dáta uložené pod vlastným UID:
+
+```json
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "ulohy": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
+```
+
+Po uložení pravidiel skontroluj v konzole, že sú nasadené v správnej Realtime Database. Prístup do `/users/{cudzie-uid}` musí byť zamietnutý.
+
 ## Screenshoty aplikácie
 ![Screenshot aplikácie: Snímka obrazovky 2026-10-07 150349](<TALENT_ZA_ROHOM/assets/screen/Snímka obrazovky 2026-10-07 150349.png>)
 

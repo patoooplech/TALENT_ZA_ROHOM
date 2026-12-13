@@ -4,19 +4,17 @@ import { ScrollView, Text, View } from 'react-native';
 import Button from '../components/button';
 import { AuthContext } from '../store/authContext';
 import { nacitajProfil } from '../utils/database';
-import { prelozChybu } from '../utils/firebaseErrors';
 import { styles } from '../utils/colors';
 
 export default function HomeScreen() {
   const { user, logout } = useContext(AuthContext);
   const [profil, setProfil] = useState(null);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     nacitajProfil(user.uid, user.token)
       .then(setProfil)
-      .catch((loadError) => setError(prelozChybu(loadError.message)));
-  }, [user]);
+      .catch(logout);
+  }, [user, logout]);
 
   return (
     <ScrollView
@@ -31,7 +29,6 @@ export default function HomeScreen() {
         <Text style={styles.homeName}>Vitaj v TALENT ZA ROHOM</Text>
         <Text style={styles.profileEmail}>{user.email}</Text>
 
-        {error ? <Text style={styles.authError}>{error}</Text> : null}
         {profil ? (
           <View style={styles.profileCard}>
             <Text style={styles.profileLabel}>Mesto alebo obec</Text>
