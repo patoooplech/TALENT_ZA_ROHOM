@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import Button from '../components/button';
-import TextInputField from '../components/textInput';
+import Button from '../components/Button';
+import TextInputField from '../components/TextInputField';
 import { login } from '../utils/auth';
 import { prelozChybu } from '../utils/firebaseErrors';
 import { colors, styles } from '../utils/colors';

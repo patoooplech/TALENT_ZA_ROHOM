@@ -1,8 +1,8 @@
 import { useContext, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import Button from '../components/button';
-import TextInputField from '../components/textInput';
+import Button from '../components/Button';
+import TextInputField from '../components/TextInputField';
 import { colors, styles } from '../utils/colors';
 import { createUser } from '../utils/auth';
 import { ulozProfil } from '../utils/database';

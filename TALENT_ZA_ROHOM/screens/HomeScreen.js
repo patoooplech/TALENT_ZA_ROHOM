@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, Text, View } from 'react-native';
-import Button from '../components/button';
+import Button from '../components/Button';
 import { AuthContext } from '../store/authContext';
 import { nacitajProfil } from '../utils/database';
 import { styles } from '../utils/colors';

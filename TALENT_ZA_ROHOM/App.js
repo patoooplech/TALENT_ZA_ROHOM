@@ -1,7 +1,7 @@
 import { useContext } from 'react';
-import HomeScreen from './screens/homeScreen';
-import SignInScreen from './screens/signIn';
-import SignUpScreen from './screens/signUp';
+import HomeScreen from './screens/HomeScreen';
+import SignInScreen from './screens/SignInScreen';
+import SignUpScreen from './screens/SignUpScreen';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AuthContextProvider, { AuthContext } from './store/authContext';
